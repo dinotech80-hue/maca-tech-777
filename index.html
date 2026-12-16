@@ -1,0 +1,49 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MECA TECH 777 - Connexion</title><style>body{margin:0;font-family:Arial;background:#f0f2f5}header{background:#1877f2;color:#fff;padding:16px;text-align:center;font-weight:bold;font-size:22px}header small{display:block;font-weight:normal;font-size:12px}.card{background:#fff;margin:12px;padding:16px;border-radius:10px;box-shadow:0 2px 8px #ccc}input,select,textarea{width:100%;padding:13px;margin:6px 0;border:1px solid #ccc;border-radius:8px;box-sizing:border-box;font-size:15px}button{width:100%;padding:13px;border:0;border-radius:8px;background:#1877f2;color:#fff;font-weight:bold;font-size:16px;margin-top:6px}button.green{background:#42b72a}button.grey{background:#e4e6eb;color:#111}.center{text-align:center;color:#555;font-size:13px}.hidden{display:none}.logo{font-size:46px;text-align:center}.fb-title{color:#1877f2;font-size:32px;font-weight:bold;text-align:center;margin:6px}.fb-sub{text-align:center;color:#444}.post{border-top:1px solid #eee;padding:10px 0}.avatar{width:38px;height:38px;border-radius:50%;background:#1877f2;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:bold}.top{display:flex;justify-content:space-between;align-items:center}.badge{background:#ffe8a3;padding:3px 8px;border-radius:20px;font-size:12px}.actions{display:flex;justify-content:space-around;margin-top:8px;color:#555;font-weight:bold}.wa{background:#25D366}.code-box{font-size:32px;letter-spacing:8px;text-align:center;font-weight:bold}</style></head><body>
+<header>MECA TECH 777<small>Niger • Bénin • Togo • Ghana • Nigeria</small></header>
+<div id="auth" class="card">
+<div class="logo">🔧</div><div class="fb-title">MECA TECH 777</div><p class="fb-sub">Le Facebook des Mécanos.<br>Connecte-toi avec tes proches et tes clients.</p>
+<input id="c-wa" placeholder="Numéro WhatsApp">
+<input id="c-pass" type="password" placeholder="Mot de passe">
+<button onclick="connecter()">SE CONNECTER</button>
+<p class="center">Mot de passe oublié ?</p><hr>
+<button class="green" onclick="show('ins')">CRÉER UN COMPTE</button>
+<p class="center">Crée une Page pour un mécano, un garage ou une boutique de pièces.</p>
+</div>
+<div id="ins" class="card hidden">
+<h2 class="center">Créer un compte</h2><p class="center">C'est rapide et facile.</p>
+<input id="i-nom" placeholder="Nom complet *">
+<input id="i-wa" placeholder="Numéro WhatsApp * Ex: +227...">
+<select id="i-ville"><option value="">Ville / Pays *</option><option>Niamey - Niger</option><option>Cotonou - Bénin</option><option>Lomé - Togo</option><option>Accra - Ghana</option><option>Lagos - Nigeria</option><option>Autre ville</option></select>
+<select id="i-role"><option value="Client">Je suis un Client</option><option value="Mécano">Je suis un Mécano</option><option value="Vendeur pièces">Je vends des pièces</option></select>
+<input id="i-pass" type="password" placeholder="Nouveau mot de passe *">
+<button class="green" onclick="inscrire()">S'INSCRIRE</button>
+<button class="grey" onclick="show('auth')">Tu as déjà un compte ? Se connecter</button>
+</div>
+<div id="code" class="card hidden">
+<div class="logo">🔐</div><h2 class="center">Confirme ton numéro</h2>
+<p class="center">On a envoyé un code à 4 chiffres sur ton WhatsApp <b id="code-wa"></b><br>Pour tester, le code est : <b>7777</b></p>
+<input id="code-input" class="code-box" placeholder="7777" maxlength="4" inputmode="numeric">
+<button onclick="verifierCode()">CONFIRMER LE CODE</button>
+<button class="grey" onclick="alert('Code renvoyé : 7777')">Renvoyer le code</button>
+</div>
+<div id="app" class="hidden">
+<div class="card"><div class="top"><span>Bonjour, <b id="u-nom"></b> 👋<br><small id="u-info"></small> • <span style="color:green">✅ Compte vérifié</span></span><button class="grey" style="width:auto;padding:8px 12px" onclick="deconnecter()">Quitter</button></div></div>
+<div class="card"><textarea id="post-text" rows="3" placeholder="Partage une panne, une réparation, une pièce à vendre..."></textarea><input id="post-prix" placeholder="Prix (optionnel) Ex: 15000 FCFA"><button onclick="publier()">PUBLIER</button><button class="wa">💬 WHATSAPP MÉCANO</button></div>
+<div class="card"><h3>📰 Fil d'actualité</h3><div id="feed"></div></div>
+<div class="card"><h3>🛒 Marketplace</h3><p>🔩 Plaquettes de frein - 15000 FCFA - Niamey</p><p>🔋 Batterie 12V - 35000 FCFA - Cotonou</p></div>
+</div>
+<script>
+let user=JSON.parse(localStorage.getItem('meca_user')||'null');
+let posts=JSON.parse(localStorage.getItem('meca_posts')||'[]');
+if(posts.length==0){posts=[{nom:'Gyslain Alaikou',info:'Mécano • Niamey - Niger',texte:'Bienvenue sur MECA TECH 777 ! Ici on partage les pannes, les réparations et les bonnes pièces.',prix:'',likes:12}];}
+function show(id){['auth','ins','code','app'].forEach(x=>document.getElementById(x).classList.add('hidden'));document.getElementById(id).classList.remove('hidden');}
+function inscrire(){let n=document.getElementById('i-nom').value.trim(),w=document.getElementById('i-wa').value.trim(),v=document.getElementById('i-ville').value,r=document.getElementById('i-role').value,p=document.getElementById('i-pass').value.trim();if(!n||!w||!v||!p){alert('Remplis tout : Nom, WhatsApp, Ville et Mot de passe');return;}user={nom:n,wa:w,ville:v,role:r,pass:p,verifie:false};localStorage.setItem('meca_user',JSON.stringify(user));document.getElementById('code-wa').innerText=w;show('code');alert('Code de test envoyé sur WhatsApp : 7777');}
+function verifierCode(){let c=document.getElementById('code-input').value.trim();if(c!=='7777'){alert('Code incorrect. Réessaie : 7777');return;}user.verifie=true;localStorage.setItem('meca_user',JSON.stringify(user));entrer();}
+function connecter(){if(!user){alert('Pas encore de compte. Appuie sur CRÉER UN COMPTE.');show('ins');return;}let w=document.getElementById('c-wa').value.trim(),p=document.getElementById('c-pass').value.trim();if(w!==user.wa||p!==user.pass){alert('Numéro ou mot de passe incorrect.');return;}if(!user.verifie){document.getElementById('code-wa').innerText=w;show('code');return;}entrer();}
+function entrer(){show('app');document.getElementById('u-nom').innerText=user.nom;document.getElementById('u-info').innerText=user.role+' • '+user.ville;afficher();}
+function deconnecter(){show('auth');}
+function afficher(){let h='';posts.slice().reverse().forEach((po,i)=>{h+='<div class="post"><span class="avatar">'+po.nom.charAt(0)+'</span> <b>'+po.nom+'</b> <span class="badge">'+po.info+'</span><p>'+po.texte+'</p>'+(po.prix?'<b style="color:green">'+po.prix+'</b>':'')+'<div class="actions"><span onclick="like('+(posts.length-1-i)+')">👍 J\'aime ('+(po.likes||0)+')</span><span>💬 Commenter</span><span>↗️ Partager</span></div></div>'});document.getElementById('feed').innerHTML=h;}
+function like(i){posts[i].likes=(posts[i].likes||0)+1;localStorage.setItem('meca_posts',JSON.stringify(posts));afficher();}
+function publier(){let t=document.getElementById('post-text').value.trim(),pr=document.getElementById('post-prix').value.trim();if(!t){alert('Ecris quelque chose');return;}posts.push({nom:user.nom,info:user.role+' • '+user.ville,texte:t,prix:pr,likes:0});localStorage.setItem('meca_posts',JSON.stringify(posts));document.getElementById('post-text').value='';document.getElementById('post-prix').value='';afficher();}
+show('auth');
+</script></body></html>
